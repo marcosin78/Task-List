@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">ListaDeTareas</string>
+    <string name="tareas">Tareas</string>
+    <string name="boton_mas_tareas">boton_mas_tareas</string>
+    <string name="holi">Holi</string>
+    <string name="boton_para_acceder_al_menu">Boton para acceder al menu</string>
+    <string name="scrollview">Scrollview</string>
+    <string name="escribe_una_tarea">Escribe una tarea</string>
+    <string name="a_adir">Añadir</string>
+</resources>
