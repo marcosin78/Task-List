@@ -7,6 +7,8 @@ import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.view.animation.Animation;
+import android.view.animation.AnimationUtils;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.EditText;
@@ -119,6 +121,28 @@ public class MainActivity2 extends Activity {
                         return true; // indicamos que el movimiento se procesó
                     }
 
+                    //FUNCIONES DE ANIMACION PARA EL MOVIMIENTO //EN PROCESO: HACER QUE EL LONGPRESS DURE MENOS TIEMPO
+                    @Override
+                    public void onSelectedChanged(@NonNull RecyclerView.ViewHolder viewHolder, int actionState) {
+                        super.onSelectedChanged(viewHolder, actionState);
+                        if (actionState == ItemTouchHelper.ACTION_STATE_DRAG && viewHolder != null) {
+                            viewHolder.itemView.animate()
+                                    .scaleX(1.15f)
+                                    .scaleY(1.15f)
+                                    .setDuration(100)
+                                    .start();
+                        }
+                    }
+                    @Override
+                    public void clearView(@NonNull RecyclerView recyclerView, @NonNull RecyclerView.ViewHolder viewHolder) {
+                        super.clearView(recyclerView, viewHolder);
+                        viewHolder.itemView.animate()
+                                .scaleX(1f)
+                                .scaleY(1f)
+                                .setDuration(150)
+                                .start();
+                    }
+
                     @Override
                     public void onSwiped(@NonNull RecyclerView.ViewHolder viewHolder, int direction) {
                         // Logica de borrado
@@ -142,7 +166,7 @@ public class MainActivity2 extends Activity {
                                     editingPosition = viewHolder.getAdapterPosition();
                                     isEditing = true;
 
-                                    linearLayout.setVisibility(View.VISIBLE);
+                                    AnimManager.fadeIn(linearLayout,MainActivity2.this);
 
                                     editTaskText.setText(taskList.get(editingPosition));
 
@@ -153,10 +177,12 @@ public class MainActivity2 extends Activity {
 
         addTaskButton.setOnClickListener(new View.OnClickListener() {
 
+
             @Override
             public void onClick(View view) {
 
-                linearLayout.setVisibility(View.VISIBLE);
+                //Animacion de aparecer ademas, la funcion hace que el linear Layout aparezca.
+                AnimManager.fadeIn(linearLayout,MainActivity2.this);
 
             }
         });
@@ -192,10 +218,12 @@ public class MainActivity2 extends Activity {
                 editor.apply();
 
                 //Esconder teclado y LinearLayout
-
-                linearLayout.setVisibility(View.GONE);
+                AnimManager.fadeOut(linearLayout,MainActivity2.this);
                 editTaskText.setText("");
                 hideKeyboard(view);
+
+
+
 
             }
         });
